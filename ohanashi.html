@@ -99,11 +99,27 @@ const LINKS={}, stories={}, traits=[
     "n": "自我",
     "url": "trait-jiga.html",
     "en": "SIGNIFICANCE",
-    "title": "「この壁に本棚を作ったら、みんな助かるな」",
-    "scene": "床に本が積まれた部屋で寸法を測り、取り出しやすい本棚を自分で組み立てた。夕方、仲間が「これ本当に助かるね」と本を並べ始め、思わず笑顔になった。",
-    "mean": "自分の仕事で誰かの毎日を変えたい。その影響を実感できたり、周りから認めてもらえたりすると、さらに力が湧いてきます。",
-    "tip": "頑張りが伝わらず落ち込んだ日は、以前もらった感謝のメモやメッセージを一つだけ読み返してみる。",
-    "action": "今の仕事で、いちばん心を動かしたい相手は誰かな？ その人に届くところまで見届けてみよう。"
+    "mean": "自我は「私だからこそできることで、大きな変化を起こしたい」「その力を認めてもらいたい」という気持ちだよ。",
+    "scene": "新人研修を工夫したあなた。「私の教え方なら、ほかの店の新人さんも初日から接客を楽しめるはず！」と、自分から本部に提案したら、こんな返事が届いたよ。",
+    "title": "「あなたの教え方を、全店舗に広げたい。来年の新人研修、あなたに任せてもいい？」",
+    "question": "どこにいちばんワクワクする？",
+    "choices": [
+        [
+            "全店舗に広がる！",
+            "自分が工夫した教え方が、会ったこともない新人さんたちの初日まで変える。自分の影響がそこまで広がると思うと、ぐっと力が湧くね。"
+        ],
+        [
+            "私に任せたいって！",
+            "「私が工夫してきた教え方を認めてくれたんだ。よし、私にしかできない研修にしよう！」って、力が湧いてくるね。"
+        ],
+        [
+            "どちらも違うかも",
+            "たとえば「あなたの言葉で、長年迷っていた転職を決めました」と言われたらどう？ 「人生が変わるような決断を、私の言葉が後押しできたんだ」って、胸が熱くなることもあるよ。"
+        ]
+    ],
+    "last": "自我が顔を出すのは、仕事を選ぶときにも。「同じ時間を使うなら、私の得意なことで、いちばん大きな変化を起こせるのはどっち？」って考えるんだよ。",
+    "tip": "反応がなくて落ち込んだら、ひとりに「私の話で、あとから思い出したところってある？」と聞いてみてもいいよ。",
+    "action": "次の仕事をふたつ思い浮かべてみて。自分の得意なことを使って、より大きな変化を起こせそうなのはどっちかな？"
   },
   {
     "n": "自己確信",
@@ -376,7 +392,12 @@ function about(t,mode=''){
  const replies=[['あるある！','それ、どんなときだった？ その場面をひとつ思い浮かべてみてね。'],['ちょっと違う','うん、同じ資質でも出方はいろいろ。あなたの毎日なら、どんな場面が近いかな？']];
  const dest=mode==='休む'?'#moya':mode==='使う'?'#s4':'#s1';
  const result=topic(id,t.n+(mode?'・'+mode:''),t.mean,'たとえば… '+t.title+' こんな感覚、ある？',...replies,mode==='休む'?t.tip:mode==='使う'?t.action:t.scene,mode==='休む'?'もやっとする瞬間を見てみよう。':mode==='使う'?'ひとつ気になる方法を選んでね。':'「私も！」を押して、資質カードを作れるよ。',t.n+'をもっと読む',t.url+dest);
- if(mode) result.lines.unshift(line(result.lines.pop().t,'cup'));
+ if(t.choices){
+   const question={q:t.title+"\n"+t.question, options:t.choices.map(([label,text],i)=>({label,reply:[line(text,i===2?'wave':'jump')]}))};
+   result.lines=mode
+    ? [line(mode==='休む'?t.tip:t.action,'cup'),line(mode==='休む'?'返事がないときも、あなたの価値まで下がるわけじゃないよ。':'たとえば、後輩に毎回同じ説明をしているなら、自分の工夫を動画にして、これから入る人みんなに残す手もあるよ。')]
+    : [line(t.mean),line(t.scene,'cup'),question,line(t.last)];
+ }else if(mode) result.lines.unshift(line(result.lines.pop().t,'cup'));
  result.trait=t;
  result.mode=mode;
  stories[id]=result;
@@ -384,7 +405,7 @@ function about(t,mode=''){
 }
 function ask(value){
  const v=value.trim().normalize('NFKC').toLowerCase();
- const found=traits.find(t=>v.includes(t.n)||v.includes(t.en.toLowerCase()));
+ const found=traits.find(t=>(t.n==="自我" && /^(じが|ジガ)/.test(v))||v.includes(t.n)||v.includes(t.en.toLowerCase()));
  if(found)return about(found,/疲|つら|しんど|苦手|もや|弱み/.test(v)?'休む':/仕事|使|活|生か/.test(v)?'使う':'');
  const match=[/とは|なに|何|初め|はじめ|ストレングス|ストファイ/,/受け|受検|料金|費用|金額|いくら|購入/,/下位|順位|苦手|弱み|上位|結果/,/仕事|使|活|生か/,/違い|似て|違う/];
  const idx=[1,4,3,2,0].find(i=>match[i].test(v));
@@ -590,6 +611,7 @@ function run(item){
         queue = op.reply.concat(queue); advance();
       })));
       box.className = "choices two";
+      if(item.options.length===3)box.lastElementChild.style.gridColumn="1/-1";
     };
     say({ face: "cup", t: item.q });
     return;
