@@ -725,3 +725,87 @@ strong { font-weight: 600; }
   .bb-col, .bb-read { padding: 22px 18px; }
   .work { padding: 24px 18px; }
 }
+/* 資質図鑑。受検後ガイドと同じ配色・丸文字 */
+@media screen {
+body{--paper:#fffaf3;--ink:#42312e;--ink-soft:#67514e;--rose:#ac3759;--pink:#ffe1e8;--mint:#daf3e8;--round:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+.tbar-brand,.cover h1,.cover-line,.sec h2,.sec h3,.closing h2,.story,.ways a,.work-step .q,.aru b,.today b,.mixes b,.floors b{font-family:var(--round);font-weight:700;letter-spacing:.015em}
+.tbar-brand{color:var(--rose)}
+.cover{background:radial-gradient(#fff9 1.6px,transparent 2px) 0 0/18px 18px,linear-gradient(120deg,#ffe3e9,#fff2d4 68%,var(--mint));color:var(--ink);padding:32px 0 40px;border-radius:0 0 10% 10% / 0 0 28px 28px}
+.cover .col{display:grid;grid-template-columns:1.1fr 1fr;width:min(1100px,100% - 40px);column-gap:5%;align-content:center}
+.cover-domain,.cover-en,.cover h1,.cover-line,.cover-lead{grid-column:2;margin:0;opacity:1;color:var(--ink)}
+.cover-domain{align-self:end;letter-spacing:.06em;color:var(--domain-ink)}
+.cover h1{font-size:clamp(32px,4vw,52px);margin:6px 0;color:var(--domain-ink);line-height:1.25}
+.cover-en{font-size:13px;letter-spacing:.13em;color:var(--domain-ink)}
+.trait-art--cover{grid-area:1/1/6/2;align-self:center;width:100%;margin:0;transform:rotate(-1.5deg)}
+.trait-art--cover img,.trait-art--explanation img,.friends{border-radius:24px;border:6px solid white;box-shadow:0 7px 18px #773e2615;width:100%}
+.cover-line{padding:0;border:0;font-size:23px;line-height:1.55;margin:18px 0 8px;color:#96354e;text-wrap:balance}
+.cover-lead{font-size:17px;line-height:1.85}
+.ways{justify-content:center;gap:10px;border:none;margin:8px auto}
+.ways a{background:white;border:1px solid #edc5bc;border-radius:25px;text-decoration:none;padding:6px 15px;color:var(--rose);font-size:15px}
+.ways a:hover,.ways a:focus-visible{background:var(--pink)}
+.sec{padding-top:64px}
+.sec h2,.closing h2{font-size:clamp(24px,4vw,34px);line-height:1.45;text-wrap:balance;margin:10px 0 22px}
+.sec-no{background:var(--pink);color:#953655;border-radius:30px;padding:2px 15px;display:inline-block;margin:0;letter-spacing:.08em}
+.sec h3{font-size:21px;text-wrap:balance}
+.sec .meaning{font-size:19px;font-weight:600;line-height:1.8}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;list-style:none;text-align:center;margin:24px auto}
+.story li{position:relative;background:#ffe4e9;border-radius:22px;padding:16px 8px;line-height:1.5;display:grid;justify-items:center;align-content:start;gap:8px}
+.story li:nth-child(2){background:#ffefbd}
+.story li:last-child{background:var(--mint)}
+.story li+li:before{content:"";position:absolute;left:-16px;top:48%;width:10px;height:10px;border:solid #a75347;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.story span{font-size:36px;line-height:1.25}
+.story b{max-width:9em;text-wrap:balance}
+.sec .echo,.sec .rest{background:white;border-radius:20px;margin:12px auto 28px;padding:18px 22px;border:2px solid #ffd5db}
+.rest strong{display:block;color:var(--rose)}
+.aru.break,.mixes.break{margin-inline:auto;gap:16px}
+.aru li,.mixes li{border:0;background:white;border-radius:20px;padding:20px;box-shadow:0 3px 0 #f7e8dc}
+.aru li b{color:var(--domain-ink)}
+.aru details{margin-top:10px;font-size:.94em}
+.aru summary{cursor:pointer;color:var(--rose);font-weight:600}
+.friends{display:block;width:min(100%,420px);height:auto;margin:24px auto}
+.trait-art--explanation a{display:block}
+.trait-art figcaption{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:8px}
+.floors-cell,.bb,.work,.bb-read,.today li,.more,.cmp,.work-step textarea{border-radius:18px}
+.bb-col--bal,.floors-cell--bal{background:#e3f6ee}
+.bb-col--bas,.floors-cell--bas{background:#f1ebff}
+.bb-col,.floors-cell{border-radius:20px;border:0}
+.work{background:#fff0e7}
+.work-step{display:flow-root}
+.work-step img{float:right;width:27%;height:auto;border-radius:16px;margin:0 0 10px 12px}
+.work-step textarea{clear:both;background:#fff}
+.closing{background:#ffe5ea;color:var(--ink)}
+.closing h2,.closing p,.closing strong,.closing .sign{color:var(--ink)}
+@media(max-width:800px){
+.cover{padding:22px 0 26px}
+.cover .col{display:block;max-width:520px}
+.cover h1{font-size:33px}
+.cover-domain,.cover h1,.cover-en{text-align:center}
+.trait-art--cover{margin:16px auto 0}
+.cover-line{font-size:21px}
+body{--gut:18px;font-size:16px}
+.ways{gap:6px}.ways a{font-size:14px;padding:6px 10px}
+.sec{padding-top:44px}
+.story{font-size:14px;gap:13px}.story li{padding:14px 5px;border-radius:15px}.story span{font-size:30px}
+.story li+li:before{left:-12px;width:7px;height:7px}
+.sec .meaning{font-size:17px}
+}
+}
+@media print{.friends,.work-step img,.ways,.trait-art--cover{display:none}}
+@media screen{
+.heart,.talk-entry{display:inline-block;text-decoration:none;font:700 16px/1.5 var(--round);border:2px solid #b33c5c;border-radius:40px;padding:10px 22px;color:var(--rose);background:white;cursor:pointer;margin-top:16px}
+.heart[aria-pressed=true],#keepsake button,.talk-entry{color:#fff;background:#b33c5c;box-shadow:0 4px #89334c}
+.talk-entry{grid-column:2;justify-self:start;margin-top:18px}
+.aru li.favorite{background:#fff0f1;box-shadow:inset 0 0 0 2px #f1acbe}
+#keepsake{text-align:center}
+#keepsake input{max-width:100%;border:2px solid #e4b6b6;border-radius:15px;padding:10px;font:inherit;width:100%;background:white}
+#keepsake canvas{width:min(100%,360px);display:block;margin:16px auto 0;border-radius:18px;box-shadow:0 6px 20px #8e504222}
+#keepsake label{display:block;margin:auto;width:min(100%,360px);font-size:15px;text-align:left}
+@media(prefers-reduced-motion:no-preference){
+.heart[aria-pressed=true]{animation:love .35s ease-out}
+@keyframes love{50%{transform:rotate(-5deg) scale(1.14)}}
+.heart:hover,.talk-entry:hover{transform:translateY(-2px)}
+}
+}
+@media print{#keepsake,.heart,.talk-entry,.choose-help{display:none}}
+@media screen and (min-width:801px){.trait-art--cover{grid-row:1/7}}
+@media screen and (max-width:400px){.ways a{padding:6px 8px;font-size:13px}.ways{width:calc(100% - 12px)}}
