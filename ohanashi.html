@@ -370,7 +370,7 @@ const TOPICS=[
 ];
 LINKS.collect={label:'収集心の解説へ',url:traits.find(t=>t.n==='収集心').url+'#s3'};
 TOPICS[4].link2='collect';
-const SECRET=topic('secret','ひみつの話','こっそり、強みを見つける質問をひとつ。','最近、誰かにお礼を言われたとき…',['え、これで？','その「え、これで？」が宝物。自然にやってるから、本人には簡単に思えるんだよね。'],['思い出せない','誰にも見られてなくてもついやってしまうこと、ある？ それも大事な手がかりだよ。'],'その場面にタイトルをつけてみて。世界にひとつの、あなたの言葉でね。','自分の取扱説明書をのぞいてみよう。','おけもんの例を見る','okemon.html');
+const SECRET=topic('secret','ひみつの話','こっそり、強みを見つける質問をひとつ。','最近、誰かにお礼を言われたとき…',['え、これで？','その「え、これで？」が宝物。自然にやってるから、本人には簡単に思えるんだよね。'],['思い出せない','誰にも見られてなくてもついやってしまうこと、ある？ それも大事な手がかりだよ。'],'その場面にタイトルをつけてみて。世界にひとつの、あなたの言葉でね。','あのときの自分にぴったりな資質を探してみよう。','34資質を見に行く','index.html#themes');
 function about(t,mode=''){
  const id=t.n+mode;
  const replies=[['あるある！','それ、どんなときだった？ その場面をひとつ思い浮かべてみてね。'],['ちょっと違う','うん、同じ資質でも出方はいろいろ。あなたの毎日なら、どんな場面が近いかな？']];
@@ -432,7 +432,7 @@ body{
 .start:active{transform:translateY(3px);box-shadow:0 2px 0 var(--leaf-d)}
 
 /* 会話 */
-#talk{flex:1;display:none;flex-direction:column;min-height:0;position:relative}
+.js-ready #talk{flex:1;display:none;flex-direction:column;min-height:0;position:relative}
 .top{display:flex;justify-content:flex-end;height:40px;flex:none}
 #sumBtn{font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 #sumBtn b{color:var(--leaf-d)}
@@ -442,10 +442,10 @@ body{
 .box{flex:none;position:relative;background:var(--box);border:3px solid var(--ink);border-radius:18px;padding:22px 16px 14px;margin-top:14px;box-shadow:0 5px 0 rgba(58,46,34,.18)}
 .tag{position:absolute;left:14px;top:-16px;background:var(--sun);color:var(--ink);font-weight:800;font-size:16px;padding:4px 14px;border-radius:10px;border:3px solid var(--ink)}
 .text{font-size:19px;line-height:1.6;min-height:calc(1.6em * 3);white-space:pre-wrap;word-break:break-word}
-.next{position:absolute;right:14px;bottom:8px;font-size:14px;color:var(--sub);animation:blink 1s steps(2) infinite;display:none}
+.js-ready .next{position:absolute;right:14px;bottom:8px;font-size:14px;color:var(--sub);animation:blink 1s steps(2) infinite;display:none}
 .choices{display:grid;gap:8px;margin-top:10px}
 .choices.two{grid-template-columns:1fr 1fr}
-.choices:empty{display:none}
+.js-ready .choices:empty{display:none}
 .ch{font-size:17px;font-weight:700;padding:11px 10px;border-radius:12px;border:2px solid var(--leaf);background:#fff;color:var(--leaf-d);cursor:pointer;position:relative;text-align:center;line-height:1.3}
 .ch:active{background:#eef7ef}
 .ch.done::after{content:"✓";position:absolute;right:7px;top:3px;font-size:12px;color:var(--leaf)}
@@ -455,7 +455,7 @@ body{
 .stepcard{font-size:15px;line-height:1.5;background:#eef7ef;border-radius:10px;padding:8px 10px;color:var(--leaf-d);font-weight:700}
 
 /* まとめ */
-#sum{position:fixed;inset:0;background:rgba(58,46,34,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.js-ready #sum{position:fixed;inset:0;background:rgba(58,46,34,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 #sum .card{background:#fff;border:3px solid var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:86dvh;overflow:auto;padding:18px 16px}
 #sum h2{font-size:20px;margin-bottom:10px}
 #sum .item{border-top:2px dashed var(--line);padding:10px 0}
@@ -494,22 +494,22 @@ body{background-image:radial-gradient(#fff9 2px,transparent 2px),linear-gradient
 .text{line-height:1.55}
 #titleCatch{max-width:19em;text-wrap:balance}
 .ch:focus-visible,select:focus-visible{outline:3px solid #357668}
-</style>
+noscript{padding:12px}html:not(.js-ready) .sound,html:not(.js-ready) .start{visibility:hidden}</style>
 </head>
 <body>
 <div id="app"><div class="wrap">
   <section id="title">
     <img id="titleImg" alt="おけもん（カピバラ）">
-    <h1 id="titleName"></h1>
-    <p id="titleCatch"></p><a href="index.html" style="color:#923451;font-size:14px">入門サイトを読む ↗</a>
-    <div class="sound">
+    <h1 id="titleName">おけもんとおしゃべり</h1>
+    <p id="titleCatch">ストレングスファインダー入門</p><a href="index.html" style="color:#923451;font-size:14px">入門サイトを読む ↗</a>
+    <noscript>おしゃべりにはJavaScriptが必要です。上のリンクから入門サイトを読めます。</noscript><div class="sound">
       <button id="sOn" type="button">🔔 音あり</button>
       <button id="sOff" type="button" class="on">🔕 音なし</button>
     </div>
     <button class="start" id="startBtn" type="button">はじめる</button>
   </section>
 
-  <section id="talk">
+  <section id="talk" hidden>
     <div class="top"><button id="menuBtn">話題に戻る</button><button id="sumBtn" type="button">📒 聞いた話のまとめ <b id="sumCount">0</b></button></div>
     <div class="stage"><img id="face" alt="おけもん"></div>
     <div class="box" id="box">
@@ -521,7 +521,7 @@ body{background-image:radial-gradient(#fff9 2px,transparent 2px),linear-gradient
   </section>
 </div></div>
 
-<div id="sum"><div class="card">
+<div id="sum" hidden><div class="card">
   <h2>📒 聞いた話のまとめ</h2>
   <div id="sumList"></div>
   <button class="close" id="sumClose" type="button">とじる</button>
@@ -667,6 +667,9 @@ function renderSummary(){
 
 $("menuBtn").onclick=()=>{clearInterval(typing);typing=null;waitingChoice=false;showMenu(BACK_TO_MENU);};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){const animate=say;say=line=>{animate(line);finishTyping();};}
+document.documentElement.classList.add('js-ready');
+$("talk").hidden=false;
+$("sum").hidden=false;
 /* はじまり */
 $("titleImg").src = FACES.wave;
 $("titleName").textContent = "おけもんとおしゃべり";
