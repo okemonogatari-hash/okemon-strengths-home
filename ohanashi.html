@@ -795,6 +795,15 @@ form .ch{padding:6px 16px}
 .prior{font-size:14px;color:var(--sub);line-height:1.55;border-left:3px solid var(--line);padding-left:10px}
 .mine{display:block;background:#def5ed;border-radius:16px 4px 16px 16px;width:fit-content;max-width:95%;margin:10px 0 12px auto;padding:7px 12px;font-size:15px;color:#295847}
 .stage:has(+ .box .prior) img{height:106px}
+.ch.route{display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-align:left;padding:10px 14px;border:1.5px solid #db9baa;background:#fff3f5;color:#842e4e}
+.ch.route:nth-child(2){background:#e5f7ef;border-color:#8fc5ae;color:#245e4b}
+.ch.route:nth-child(3){background:#fff7dc;border-color:#dbba77;color:#75521a}
+.ch.route:nth-child(4){background:#f5efff;border-color:#c4a8d7;color:#60417a}
+.ch.route small{grid-column:1/-1;font-size:13px;line-height:1.5;font-weight:500;color:#553f44;text-wrap:wrap}
+.ch.route strong::after{content:' ›';margin-left:4px}
+.ch.route:hover{box-shadow:0 2px 6px #85334520;filter:brightness(.97)}
+.stage:has(+ .box .route) img{height:clamp(72px,12dvh,125px)}
+@media(max-width:355px){.ch.route{padding:7px 9px}.ch.route small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -920,10 +929,10 @@ function link([label,url],parent=choices){
   a.className='ch link wide';a.textContent=label+' ↗';
   a.href=url;a.target='_blank';a.rel='noopener';parent.append(a);
 }
-function save(group,links){
+function save(group,links,summary=page.text){
   const c=page.conversation;
   const name=c?page.title+'｜'+c.answer:page.title;
-  notes.set(name,{group,text:(c?c.question+'\n':'')+page.text,links});
+  notes.set(name,{group,text:(c?c.question+'\n':'')+summary,links});
   $('sumCount').textContent=notes.size;
 }
 function picker(label,initial){
@@ -1006,19 +1015,87 @@ function otherTrip(first){
   save('intro',[introLink]);
   button('旅の例を選び直す',()=>$('prev').click());button('結果の例を見る',example);link(introLink);
 }
+const official=['Gallupで商品と料金を確認','https://www.gallup.com/cliftonstrengths/ja/253874/CliftonStrengths.aspx'];
+const redeem=['Gallupでコードを入力','https://my.gallup.com/_Home/RedeemAccessCode'];
+const book=['本の表紙と購入先を見る','index.html#book-code'];
+const coachInfo=['おけもん経由の流れを見る','index.html#coach-code'];
+const account=['Gallupにサインイン','https://my.gallup.com/'];
+function route(label,price,description,fn){
+  const card=button('',fn,'wide route');
+  for(const [tag,value] of [['span',label],['strong',price],['small',description]]){
+    const row=document.createElement(tag);row.textContent=value;card.append(row);
+  }
+}
 function take(){
-  show('受け方・費用','公式のオンラインテストは有料だよ。質問に答えると、自分の資質が順位でわかるよ。\n費用の目安（2026年12月）\n・上位5つ　2,420円（『さあ、才能に目覚めよう』最新版の新刊に付くコード）\n・全34資質　約9千〜1万円（公式サイト）\n購入前に最新の価格を確認してね。');
-  const official=['Gallup公式の料金を確認','https://www.gallup.com/cliftonstrengths/ja/253874/CliftonStrengths.aspx'];
-  save('take',[guide,official]);
-  button('5つと34の違い',plans);button('答え方が心配',answering);link(guide);link(official);
+  show('受け方・費用','まずは自分の持ち味を知りたいなら上位5つ、6位以降も知りたいなら全34資質。受けるテストは同じだよ。\n有料のオンラインテストだよ。どの方法が気になる？','cup');
+  route('本で上位5つ','2,420円','紙の本（新品）に付く未使用の受検コード',topFive);
+  route('おけもん経由｜全34資質','7,360円','受検コード代。直接お会いした方が対象',()=>coach(false));
+  route('Gallup公式｜全34資質','9,715円','初めての方。公式の日本語比較ページ掲載額',full);
+  route('上位5つから追加','5,850円','おけもんと直接会った方。受け直しは不要',upgrade);
+  button('コードを持ってる',startCode);button('5つと34の違い',plans);
+  button('あとで34にすると総額は？',totals,'wide');button('答え方が心配',answering,'ghost wide');
+  note('2026年12月確認。受検・結果の料金だよ。個別の解説セッションは別料金だよ。');
+  save('take',[guide,official],'上位5つ（本）2,420円。全34資質はおけもん経由7,360円（直接お会いした方）、Gallup日本語比較ページ掲載額9,715円。上位5つからの追加はおけもん経由5,850円（直接お会いした方）。受け直しは不要だよ。');
+}
+function totals(){
+  show('上位5つから始めたら、総額は？','おけもんと直接お会いした方が、これから受ける場合で比べてみよう。\n\n本で上位5つを受けてから、おけもん経由で追加すると、2,420円＋5,850円で合計8,270円。\n\n最初からおけもん経由で全34資質を受けると7,360円。全34資質まで見ると決めているなら、こちらが910円安いよ。\n\nすでに上位5つを受けた方は、追加分の5,850円だけで大丈夫だよ。');
+  save('take',[coachInfo]);button('上位5つから始める',topFive,'wide');button('最初から全34資質を申し込む方法',()=>coach(false),'wide');button('上位5つから追加する方法',upgrade,'wide');
+}
+function topFive(){
+  show('上位5つ｜本から始める','「つい調べちゃう」「気づくと人に声をかけてる」。自分には当たり前のことに、どんな名前がつくのか楽しみだね。\n\n『さあ、才能に目覚めよう』最新版の紙の本（新品）は2,420円（税込）。付属の未使用コードで上位5つがわかるよ。別にテストを買う必要はないよ。\n中古だと使用済みのことがあるから、そこだけ気をつけてね。');
+  save('take',[book,redeem,official]);link(book);button('本のコードで受ける手順',startCode,'wide');
+  button('あとで34にすると総額は？',totals,'wide');button('上位5つを受けた後の手順',upgrade,'wide');
+  button('本を買わずに上位5つを受けたい',officialFive,'ghost wide');
+}
+function officialFive(){
+  show('上位5つ｜Gallupで購入','Gallup公式の日本語比較ページには、テスト付き電子書籍の「トップ5」が4,318円で載っているよ。申し込む前に、購入画面の通貨と合計額を確認してね。\n\n紙の本を読みながら知りたいなら、未使用コード付きの新品が2,420円。どちらも、わかるのは上位5つだよ。');
+  save('take',[official,book]);link(official);link(book);button('答え方が心配',answering,'wide');
+}
+function full(){
+  show('全34資質｜Gallupで購入','「上位に出なかった資質も気になるな」なら、最初から34の並びを見てみよう。\n\n① 公式ページで「クリフトンストレングス34」を選ぶ。\n② 購入画面で国・地域が日本か、表示通貨と合計額を確認する。\n③ 購入後の案内からGallupにサインインして受検するよ。\n\n日本語の比較ページには9,715円と掲載されているよ。ストアと違うときは、注文確定前の合計額を見てね。');
+  save('take',[official]);link(official);button('おけもん経由で受けられる？',()=>coach(false),'wide');
+  button('上位5つは受けているよ',upgrade,'wide');button('答え方が心配',answering,'wide');
+}
+function coach(added=false){
+  const cost=added?'5,850円':'7,360円';
+  const request=added?'上位5つは受けました。34資質の追加開示を希望します':'初めてです。34資質を受けたいです';
+  show(added?'おけもん経由｜上位5つから追加':'おけもん経由｜初めての全34資質',
+    'オフ会などで直接お会いした方には、認定コーチのおけもんから'+(added?'追加開示用':'受検用')+'のコードを'+cost+'でお渡ししているよ。\n\n公式ストアで買う前に、オフ会でつながったチャットか、リベシティのDMでこう声をかけてね。\n「'+request+'」\n\nお支払いの案内を受け取って、入金確認後に届くコードを'+(added?'上位5つの結果があるアカウントで使ってね。':'Gallupで入力すれば受けられるよ。'));
+  save('take',[coachInfo,redeem]);
+  if(!added)button('上位5つを受けた方は追加開示へ',upgrade,'wide');
+  button('コードが届いたら',added?upgradeCode:startCode,'wide');
+  button('直接会ったことがない場合',added?upgradeDirect:full,'wide');link(coachInfo);
+  note('個別の解説セッションは含まれないよ。コードや振込情報はここに入力しないでね。');
+}
+function upgrade(){
+  show('上位5つから全34資質へ','もう上位5つがわかっているんだね。6位から先を見るために、テストを受け直す必要はないよ。\n\n今の結果に残り29資質を追加する「アップグレード」を選んでね。前に使ったGallupアカウントが必要だよ。');
+  save('take',[account,coachInfo]);
+  button('Gallupで追加｜ログイン後に価格を確認',upgradeDirect,'wide');
+  button('直接会った方｜おけもん経由で5,850円',()=>coach(true),'wide');
+  note('おけもん経由は、オフ会などで直接お会いした方が対象だよ。');
+  button('追加用コードを持ってる',upgradeCode,'wide');
+}
+function upgradeDirect(){
+  show('Gallupで追加開示する手順','① 上位5つを受けたときのアカウントにサインイン。\n② 自分の結果を開いて、全34資質へのアップグレードを選ぶ。\n③ 追加料金を確認してから購入し、同じアカウントでレポートを開いてね。\n\n前の結果が見つからないときは、購入前に登録したメールアドレスを確かめよう。');
+  save('take',[account]);link(account);button('追加用コードを持ってる',upgradeCode,'wide');
+}
+function upgradeCode(){
+  show('追加開示コードを使う','まず上位5つの結果があるアカウントにサインインしてね。\n\nGallupの「アクセスコードの引換」で追加用コードを入力して「続行」。今までの回答をもとに、全34資質の結果が見られるよ。');
+  save('take',[account,redeem]);link(account);link(redeem);button('結果の見方へ',rank,'wide');
+}
+function startCode(){
+  show('コードを持っている方へ','本の付属コードや、届いた受検コードがあれば、もう一度買わなくて大丈夫だよ。\n\n① 下のボタンでGallupを開く。\n② コードを入力して「続行」を押す。\n③ 初めてならアカウントを作成。登録済みならサインインして、案内に沿って受けよう。\n\n受検は約30分。登録も含めて、1時間ほどゆっくりできると安心だよ。');
+  save('take',[redeem]);link(redeem);button('答え方が心配',answering,'wide');
+  button('追加開示用のコードならこちら',upgradeCode,'ghost wide');
 }
 function plans(){
-  show('上位5つと全34資質の違い','「私がつい、やっちゃうこと」を知るなら、まず上位5つ。6位以降も含めて自分の傾向を見渡したいなら、34すべての順位がわかるほうが便利だよ。上位5つから全34資質への変更も有料でできるよ。');
-  save('take',[guide]);link(guide);button('答え方が心配',answering);button('結果の見方へ',rank);
+  show('上位5つと全34資質の違い','たとえば「人の話を聞くのが好き」でも、気持ちに自然と気づくのか、その人の成長がうれしいのかで、楽しさは違うよね。\n\n上位5つなら、よく顔を出す自分らしさを日常の出来事と重ねてみよう。\n\n全34資質なら、6位以降も含めて、場面によってどんな持ち味を使っているかを振り返れるよ。下位は苦手の一覧じゃないよ。');
+  save('take',[guide]);button('上位5つから始める',topFive);button('Gallupで全34資質',full);
+  button('上位5つは受けているよ',upgrade,'wide');button('おけもん経由で受けたい',()=>coach(false),'wide');button('あとで34にすると総額は？',totals,'wide');
 }
 function answering(){
-  show('受けるときのコツ','目安は全体で約30分、1問20秒だよ。「仕事ではこうすべきかな」と迷ったら、いつもの自分を思い出してみて。正解を当てる問題じゃないから、どちらが自分に近いかで選んでいいよ。');
-  save('take',[guide]);link(guide);button('結果の例を見る',example,'wide');
+  show('受けるときのコツ','「仕事のときと家にいるときで、答えが違うんだけど…」って迷うこともあるよね。\n\nそんなときは、誰かの期待に応えようとしなくても、自然とやっていることを思い浮かべてみて。\n\n2つの文を読んで、どちらがどれくらい自分に近いかを選ぶよ。どちらも当てはまるなら、日ごろの自分により近いほうを思い浮かべてね。1問20秒、全体で約30分。正解を探さなくて大丈夫だよ。');
+  save('take',[guide]);button('コードを持ってる',startCode);button('受け方を選ぶ',take);button('結果の例を見る',example,'wide');
 }
 function rank(){
   show('結果の見方','まずは上位の説明を読んで、「これ、昨日もやった！」と思える一文を探してみて。読みながら引っかかったところはある？');
@@ -1295,6 +1372,19 @@ function ask(value){
     }
     if(/違い|ちがい|似て|比べ|比較|違う|にてる/.test(v))return compare(a);
     return about(a,/疲|つら|しんど|もや|困/.test(v)?'tip':/仕事|使|活か|生か|いかし/.test(v)?'action':'core');
+  }
+  const hasCode=/こーど.*(持|ある|届|もら|入力|使い|引換|買った)|本を買った|購入済/.test(v);
+  const more=/あっぷぐれーど|追加開示|追加料金|追加購入|6位以降|残り29|受け直さず|5.*(受けた|済み|から|知って|わかって|分かって).*34|34.*追加/.test(v);
+  const via=/おけもん|こーち経由|割引/.test(v);
+  if(/総額|合計|あとから.*いくら|最初から.*安/.test(v))return totals();
+  if(/公式|電子書籍/.test(v)&&/5つ|top *5|上位5/.test(v)&&!/34/.test(v))return officialFive();
+  if(more)return hasCode?upgradeCode():via?coach(true):upgrade();
+  if(hasCode)return startCode();
+  if(via&&/受け|割引|こーど|料金|費用|価格|いくら|購入|34/.test(v))return coach(false);
+  if(/こーど|値段|料金|費用|いくら|購入|どこで受|受け方|受けたい/.test(v)&&!/(5つ|top *5|上位5).*34/.test(v)){
+    if(/34/.test(v))return full();
+    if(/本で|本の|書籍|5つ|top *5|上位5/.test(v))return topFive();
+    return take();
   }
   if(/mbti|16personalities|(ほか|他)の診断|性格診断.*(比較|違|ちが)/.test(v)){
     show('ほかの診断との違い','ストレングスファインダーでは一人を1つのタイプに当てはめず、34の資質のうちどれが自然に表れやすいかを順位で見るよ。');
