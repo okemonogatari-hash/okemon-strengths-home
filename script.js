@@ -354,6 +354,21 @@ const domainColors = {
   "戦略的思考力": "#5B8C7E"
 };
 
+const traitPages = {
+  "達成欲": "trait-tasseiyoku.html", "アレンジ": "trait-arrange.html", "信念": "trait-shinnen.html",
+  "公平性": "trait-kouheisei.html", "慎重さ": "trait-shinchou.html", "規律性": "trait-kiritsusei.html",
+  "目標志向": "trait-mokuhyou.html", "責任感": "trait-sekininkan.html", "回復志向": "trait-kaifuku.html",
+  "活発性": "trait-kappatsusei.html", "指令性": "trait-shireisei.html", "コミュニケーション": "trait-communication.html",
+  "競争性": "trait-kyousousei.html", "最上志向": "trait-saijou.html", "自己確信": "trait-jikokakushin.html",
+  "自我": "trait-jiga.html", "社交性": "trait-shakousei.html", "適応性": "trait-tekiousei.html",
+  "運命思考": "trait-unmei.html", "成長促進": "trait-seichou.html", "共感性": "trait-kyokansei.html",
+  "調和性": "trait-chouwa.html", "包含": "trait-houkan.html", "個別化": "trait-kobetsuka.html",
+  "ポジティブ": "trait-positive.html", "親密性": "trait-shinmitsusei.html", "分析思考": "trait-bunseki.html",
+  "原点思考": "trait-genten.html", "未来志向": "trait-mirai.html", "着想": "trait-chakusou.html",
+  "収集心": "trait-shuushuu.html", "内省": "trait-naisei.html", "学習欲": "trait-gakushuyoku.html",
+  "戦略性": "trait-senryaku.html"
+};
+
 let activeDomain = "all";
 let selectedTheme = themes[0];
 
@@ -419,6 +434,12 @@ function renderDetail() {
       <h4>おけもん式の活かし方</h4>
       <p>${theme.tip}</p>
     </div>
+    ${traitPages[theme.name] ? `
+    <div class="detail-cta-wrap">
+      <a class="detail-trait-link" href="${traitPages[theme.name]}" style="--link-color:${domainColors[theme.domain]}">
+        「${theme.name}」のくわしい解説＆漫画を読む →
+      </a>
+    </div>` : ""}
   `;
 }
 
