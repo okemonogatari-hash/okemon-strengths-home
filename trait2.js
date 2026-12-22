@@ -158,7 +158,7 @@
   canvas.setAttribute('aria-label',[trait,...texts,note.value].join(' '));
   ctx.fillStyle='#ffdde4';ctx.fillRect(0,0,900,canvas.height);
   ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.roundRect(26,26,848,canvas.height-52,36);ctx.fill();
-  if(face.naturalWidth)ctx.drawImage(face,160,47,580,580*face.height/face.width);
+  if(face.naturalWidth){const h=Math.min(face.naturalHeight,face.naturalWidth*328/758);ctx.drawImage(face,0,(face.naturalHeight-h)*.3,face.naturalWidth,h,160,47,580,580*h/face.naturalWidth)}
   ctx.fillStyle='#a53658';ctx.textAlign='center';ctx.font='bold 48px sans-serif';ctx.fillText('わたしの'+trait,450,357,780);
   let y=422;ctx.textAlign='left';
   for(const r of lines){ctx.font=r.font;ctx.fillStyle=r.color;ctx.fillText(r.line,76,y);y+=r.end?74:56}
